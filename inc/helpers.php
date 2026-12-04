@@ -129,11 +129,22 @@ function rs_preise( array $rows, bool $dunkel = false ): void {
 	echo '</div>';
 }
 
+/** Link zum Google-Unternehmensprofil (oder Suche nach Name und Adresse). */
+function rs_google_link(): string {
+	$link = rs_kontakt( 'google_link' );
+	if ( $link ) {
+		return $link;
+	}
+	$q = trim( rs_kontakt( 'google_name' ) . ', ' . rs_kontakt( 'strasse' ) . ', ' . rs_kontakt( 'ort' ), ', ' );
+	return 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode( $q );
+}
+
 /** Google-Karte der Praxis (lädt erst, wenn sie in den sichtbaren Bereich kommt) mit Link zu Google Maps. */
 function rs_karte( string $class = '' ): void {
 	$adresse = rs_kontakt( 'strasse' ) . ', ' . rs_kontakt( 'ort' );
-	$maps    = 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode( 'Rahel Schmid Hypnosetherapie, ' . $adresse );
-	$embed   = 'https://www.google.com/maps?q=' . rawurlencode( $adresse ) . '&z=16&output=embed';
+	$maps    = rs_google_link();
+	// Mit dem Namen aus dem Google-Profil zeigt die Karte das Profil (Bewertungen, Öffnungszeiten) statt nur die Adresse.
+	$embed   = 'https://www.google.com/maps?q=' . rawurlencode( trim( rs_kontakt( 'google_name' ) . ', ' . $adresse, ', ' ) ) . '&z=16&output=embed';
 	?>
 	<div class="karte <?php echo esc_attr( $class ); ?>">
 		<iframe src="<?php echo esc_url( $embed ); ?>" title="Karte: Praxis Rahel Schmid, <?php echo esc_attr( $adresse ); ?>" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
