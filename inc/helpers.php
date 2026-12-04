@@ -129,21 +129,15 @@ function rs_preise( array $rows, bool $dunkel = false ): void {
 	echo '</div>';
 }
 
-/** Stilisierte Karte mit Link zu Google Maps; auf Wunsch wird die echte Karte geladen (erst nach Klick, Datenschutz). */
+/** Google-Karte der Praxis (lädt erst, wenn sie in den sichtbaren Bereich kommt) mit Link zu Google Maps. */
 function rs_karte( string $class = '' ): void {
 	$adresse = rs_kontakt( 'strasse' ) . ', ' . rs_kontakt( 'ort' );
 	$maps    = 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode( 'Rahel Schmid Hypnosetherapie, ' . $adresse );
 	$embed   = 'https://www.google.com/maps?q=' . rawurlencode( $adresse ) . '&z=16&output=embed';
 	?>
-	<div class="karte <?php echo esc_attr( $class ); ?>" data-embed="<?php echo esc_url( $embed ); ?>">
-		<svg class="karte__bg" aria-hidden="true" viewBox="0 0 600 360" preserveAspectRatio="xMidYMid slice">
-			<rect width="600" height="360" fill="#E7E1D6"/><path d="M-20 250 C120 220 220 260 330 210 S520 120 640 140" stroke="#F8F5EF" stroke-width="22" fill="none"/>
-			<path d="M60 -10 L150 380" stroke="#F8F5EF" stroke-width="12"/><path d="M380 -10 L330 380" stroke="#F8F5EF" stroke-width="14"/><path d="M-10 90 L620 60" stroke="#F8F5EF" stroke-width="9"/>
-			<rect x="420" y="220" width="120" height="80" rx="6" fill="#D6DDCF"/><rect x="180" y="40" width="90" height="60" rx="6" fill="#D6DDCF"/>
-		</svg>
-		<span class="karte__pin" aria-hidden="true"><span class="karte__label">Praxis Rahel Schmid</span><span class="karte__dot"></span></span>
+	<div class="karte <?php echo esc_attr( $class ); ?>">
+		<iframe src="<?php echo esc_url( $embed ); ?>" title="Karte: Praxis Rahel Schmid, <?php echo esc_attr( $adresse ); ?>" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
 		<a class="karte__open" href="<?php echo esc_url( $maps ); ?>" target="_blank" rel="noopener">In Google Maps öffnen ↗</a>
-		<button class="karte__load" type="button">Karte hier anzeigen</button>
 	</div>
 	<?php
 }

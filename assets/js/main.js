@@ -1,4 +1,4 @@
-/* Rahel Schmid – Navigation, Themen-Kacheln, Karte */
+/* Rahel Schmid – Navigation, Themen-Kacheln, Angebot-Umschaltung */
 (function () {
 	'use strict';
 
@@ -66,18 +66,4 @@
 		});
 	}
 
-	/* Google-Karte erst nach Klick laden (Datenschutz) */
-	document.querySelectorAll('.karte__load').forEach(function (btn) {
-		btn.addEventListener('click', function () {
-			var box = btn.closest('.karte');
-			if (!box || box.classList.contains('is-loaded')) { return; }
-			var f = document.createElement('iframe');
-			f.src = box.getAttribute('data-embed');
-			f.title = 'Karte: Praxis Rahel Schmid';
-			f.loading = 'lazy';
-			f.referrerPolicy = 'no-referrer-when-downgrade';
-			box.appendChild(f);
-			box.classList.add('is-loaded');
-		});
-	});
 })();

@@ -25,7 +25,7 @@ E-Mail: <a href="mailto:<?php echo esc_attr( rs_kontakt( 'email' ) ); ?>"><?php 
 <p>Diese Webseite verwendet keine Cookies zu Analyse- oder Werbezwecken und keine Tracking-Dienste. Technisch notwendige Cookies werden nur gesetzt, wenn sich Redakteure im Verwaltungsbereich anmelden. Schriften und Bilder werden direkt vom eigenen Server geladen.</p>
 
 <h2>6. Google Maps</h2>
-<p>Auf den Seiten mit der Anfahrtskarte wird eine Google-Karte erst geladen, wenn du auf «Karte hier anzeigen» klickst. Erst dann werden Daten (u. a. deine IP-Adresse) an Google LLC, USA, übermittelt. Alternativ kannst du die Adresse über den Link direkt in Google Maps öffnen. Weitere Informationen: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a>.</p>
+<p>Zur Anfahrtsbeschreibung ist eine Karte von Google Maps eingebunden (Anbieter: Google Ireland Limited, Irland, bzw. Google LLC, USA). Sobald der Kartenbereich angezeigt wird, stellt dein Browser eine Verbindung zu Google her. Dabei werden insbesondere deine IP-Adresse und Angaben zur aufgerufenen Seite an Google übermittelt; Google kann zudem Cookies setzen. Eine Übermittlung in die USA ist möglich. Die Einbindung dient einer gut auffindbaren Darstellung der Praxis. Wenn du das nicht möchtest, kannst du die Karte durch Einstellungen in deinem Browser (z. B. Blockieren von Drittanbieter-Inhalten) unterbinden. Weitere Informationen: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a>.</p>
 
 <h2>7. Hosting und E-Mail</h2>
 <p>Die Webseite und das E-Mail-Postfach werden bei einem Anbieter mit Rechenzentren in der Schweiz betrieben, der die Daten ausschliesslich in meinem Auftrag bearbeitet.</p>
