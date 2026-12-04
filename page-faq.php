@@ -9,7 +9,7 @@ $first = true;
 	<div class="stack-24">
 		<?php rs_eyebrow( rs_e( 'hero_eyebrow' ) ); ?>
 		<h1 class="h1"><?php echo rs_e( 'hero_titel' ); ?></h1>
-		<p class="body body--18"><?php echo rs_e( 'hero_text' ); ?> <a class="link-strong" href="<?php echo esc_url( rs_url( 'kontakt' ) ); ?>"><?php echo rs_e( 'hero_link' ); ?></a> <?php echo rs_e( 'hero_text2' ); ?></p>
+		<p class="body body--18"><?php echo rs_e( 'hero_text' ); ?> <a class="link-inline" href="<?php echo esc_url( rs_url( 'kontakt' ) ); ?>"><?php echo rs_e( 'hero_link' ); ?></a> <?php echo rs_e( 'hero_text2' ); ?></p>
 	</div>
 	<div class="faq">
 		<?php foreach ( rs_faqs() as $k => [ $q, $a ] ) : ?>

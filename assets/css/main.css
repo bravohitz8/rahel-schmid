@@ -75,6 +75,8 @@ button { font: inherit; }
 .small { font-size: 14px; }
 .white { color: #fff; }
 .link-strong { font-weight: 600; font-size: 15px; }
+.link-inline { font: inherit; color: var(--sage); font-weight: 500; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.link-inline:hover { color: var(--ink); }
 .signatur { font-family: var(--ht); font-size: 22px; font-weight: 500; }
 .liste { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 6px; color: var(--text); line-height: 1.6; }
 .body + .liste, .liste { font-size: inherit; }
