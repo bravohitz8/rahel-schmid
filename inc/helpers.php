@@ -152,3 +152,16 @@ function rs_karte( string $class = '' ): void {
 	</div>
 	<?php
 }
+
+/** Rabatt-Banner sichtbar? (nicht ausgeblendet und Enddatum nicht überschritten) */
+function rs_rabatt_aktiv(): bool {
+	if ( rs_t( 'rabatt_aus', 'startseite' ) ) {
+		return false;
+	}
+	$bis = trim( rs_t( 'rabatt_bis', 'startseite' ) );
+	if ( '' === $bis ) {
+		return true;
+	}
+	$d = DateTime::createFromFormat( '!d.m.Y', $bis, wp_timezone() );
+	return ! $d || wp_date( 'Y-m-d' ) <= $d->format( 'Y-m-d' );
+}

@@ -8,7 +8,7 @@
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
 <a class="skip-link" href="#main">Zum Inhalt springen</a>
-<?php if ( rs_t( 'rabatt_aktiv', 'startseite' ) ) : ?>
+<?php if ( rs_rabatt_aktiv() ) : ?>
 	<div class="rabatt">
 		<strong><?php echo rs_e( 'rabatt_wert', 'startseite' ); ?></strong>
 		<span><?php echo rs_e( 'rabatt_text', 'startseite' ); ?></span>

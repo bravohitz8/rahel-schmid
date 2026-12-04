@@ -95,7 +95,7 @@ function rs_dashboard_help(): void {
 	echo '<ol class="rs-help">';
 	echo '<li><strong>Text ändern:</strong> Webseite öffnen → «Seite bearbeiten» → Text anklicken und tippen → «Speichern». Fett: markieren und Cmd/Ctrl + B.</li>';
 	echo '<li><strong>Bild ersetzen:</strong> im Bearbeiten-Modus auf das Bild klicken und ein Bild aus der Mediathek wählen.</li>';
-	echo '<li><strong>Rabatt-Banner:</strong> Seiten → Startseite → «Rabatt-Banner anzeigen» anhaken und Bedingungen eintragen.</li>';
+	echo '<li><strong>Rabatt-Banner:</strong> Seiten → Startseite → Text und Enddatum anpassen; nach dem Enddatum verschwindet es automatisch.</li>';
 	echo '<li><strong>Suchmaschinen:</strong> Titel und Beschreibung pro Seite unter Seiten → Seite öffnen → «Suchmaschinen (Google)».</li>';
 	echo '</ol>';
 	echo '<p class="rs-support">Fragen oder grössere Anpassungen: <a href="https://christoph-hitz.ch" target="_blank" rel="noopener">Christoph Hitz</a></p>';

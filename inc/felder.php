@@ -15,7 +15,7 @@ function rs_format( string $s ): string {
 
 /** Geschützte Leerzeichen, damit «St. Gallen» und «9000 St. Gallen» nicht getrennt werden. */
 function rs_nbsp( string $s ): string {
-	return preg_replace( [ '/St\. Gallen/', '/(\d{4}) St\.&nbsp;Gallen/', '/CHF (\d)/' ], [ 'St.&nbsp;Gallen', '$1&nbsp;St.&nbsp;Gallen', 'CHF&nbsp;$1' ], $s );
+	return preg_replace( [ '/St\. Gallen/', '/(\d{4}) St\.&nbsp;Gallen/', '/CHF (\d)/', '/(\d{1,2}\.\d{1,2}\.) – (\d{1,2}\.\d{1,2}\.\d{4})/' ], [ 'St.&nbsp;Gallen', '$1&nbsp;St.&nbsp;Gallen', 'CHF&nbsp;$1', '$1&nbsp;–&nbsp;$2' ], $s );
 }
 
 /** Feld-Definition einer Seite (Slug) oder null. */

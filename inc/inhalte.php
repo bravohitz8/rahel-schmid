@@ -23,9 +23,10 @@ function rs_seiten_felder(): array {
 	$f = [
 		'startseite' => [ 'felder' => [
 			'_rabatt'       => $h( 'Rabatt-Banner (oben auf allen Seiten)' ),
-			'rabatt_aktiv'  => $c( 'Rabatt-Banner anzeigen' ),
-			'rabatt_wert'   => $t( 'Rabatt', '−10 %' ),
-			'rabatt_text'   => $t( 'Text', 'auf deine erste Sitzung – [Bedingungen, gültig bis Datum]' ),
+			'rabatt_aus'    => $c( 'Rabatt-Banner ausblenden' ),
+			'rabatt_bis'    => $t( 'Anzeigen bis (Datum)', '31.12.2026', 'Format TT.MM.JJJJ. Nach diesem Tag verschwindet das Banner automatisch. Leer = ohne Enddatum.' ),
+			'rabatt_wert'   => $t( 'Rabatt (fett)', '10 % Jubiläumsrabatt' ),
+			'rabatt_text'   => $t( 'Text', 'auf deine Hypnosebuchung · Aktionszeitraum 01.12. – 31.12.2026' ),
 			'rabatt_link'   => $t( 'Linktext', 'Termin sichern →' ),
 			'_hero'         => $h( 'Kopfbereich' ),
 			'portrait'      => $i( 'Porträt (wird auf allen Seiten verwendet)', 'Hochformat, etwa 4:5. Leer = Foto aus dem Theme.' ),

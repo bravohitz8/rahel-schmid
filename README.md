@@ -12,7 +12,7 @@ Umsetzung des abgenommenen Entwurfs «Website – Variante C» (Salbei), für De
 ## Inhalte pflegen (ohne Plugins)
 - **Live bearbeiten:** eingeloggt die Webseite öffnen → unten rechts «Seite bearbeiten».
 - **Formular:** Seiten → Seite öffnen → «Inhalte dieser Seite». Leere Felder zeigen den Text aus dem Entwurf.
-- **Rabatt-Banner:** Seiten → Startseite → «Rabatt-Banner anzeigen» (ist ausgeschaltet, bis die Bedingungen feststehen).
+- **Rabatt-Banner:** Seiten → Startseite → Rabatt-Banner. Verschwindet nach dem Enddatum automatisch, lässt sich auch von Hand ausblenden.
 - **Kontaktdaten & Empfänger des Formulars:** Seiten → Kontakt.
 - **FAQ:** Antworten, die mit `[` beginnen (Platzhalter), werden nicht angezeigt.
 
