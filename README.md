@@ -4,7 +4,7 @@ Eigenes Theme für die neue Webseite von Dr. Rahel Schmid, Hypnosetherapie St. G
 Umsetzung des abgenommenen Entwurfs «Website – Variante C» (Salbei), für Desktop, Tablet und Mobile.
 
 ## Lokal
-- Local-Seite: `rahel-schmid` → http://rahel-schmid.local
+- Local-Seite: `rahel-schmied` → http://rahel-schmied.local
 - Theme-Ordner: `app/public/wp-content/themes/rahel-schmid` (dieses Repo)
 - Beim Aktivieren legt das Theme alle Seiten an (inkl. der zehn Themenseiten unter `/hypnosetherapie/…`),
   setzt die Startseite und schöne Permalinks.
