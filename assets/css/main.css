@@ -112,8 +112,6 @@ button { font: inherit; }
 .grid--2-hero { grid-template-columns: repeat(auto-fit, minmax(min(460px, 100%), 1fr)); gap: 40px 72px; align-items: start; }
 .grid--3 { grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); }
 .grid--themen { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
-@media (max-width: 1080px) { .grid--themen, .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 600px) { .grid--themen { grid-template-columns: 1fr; } }
 .grid--diplome { grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); }
 .grid--faq { grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 40px 72px; align-items: start; }
 .grid--gap72 { gap: 40px 72px; }
@@ -180,7 +178,9 @@ button { font: inherit; }
 
 /* ---------- Themen-Kacheln (Startseite) ---------- */
 .tiles { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; margin-bottom: 32px; }
-.tile { font: inherit; text-align: left; cursor: pointer; border-radius: 20px; padding: 24px; min-height: 150px; display: flex; flex-direction: column; gap: 8px; background: var(--card); color: var(--ink); border: 1px solid var(--border); transition: background-color .15s, border-color .15s; }
+@media (max-width: 1080px) { .grid--themen, .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .grid--themen { grid-template-columns: 1fr; } }
+.tile { font: inherit; text-align: left; min-width: 0; overflow-wrap: anywhere; cursor: pointer; border-radius: 20px; padding: 24px; min-height: 150px; display: flex; flex-direction: column; gap: 8px; background: var(--card); color: var(--ink); border: 1px solid var(--border); transition: background-color .15s, border-color .15s; }
 .tile:hover { border-color: var(--sage); }
 .tile__label { font-family: var(--ht); font-size: 22px; font-weight: 500; letter-spacing: -0.01em; }
 .tile__kw { font-size: 13px; line-height: 1.45; color: var(--mut); }
