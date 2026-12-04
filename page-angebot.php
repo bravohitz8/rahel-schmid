@@ -9,9 +9,9 @@ $kontakt = rs_url( 'kontakt' );
 	<?php rs_eyebrow( rs_e( 'hero_eyebrow' ) ); ?>
 	<h1 class="h1"><?php echo rs_e( 'hero_titel' ); ?></h1>
 	<nav class="seg mt-8" aria-label="Bereiche">
-		<a class="seg__item is-active" href="#privat">Privatpersonen</a>
-		<a class="seg__item" href="#unternehmen">Unternehmen</a>
-		<a class="seg__item" href="#sport">Sportvereine</a>
+		<a class="seg__item is-active" href="#privat"><?php echo rs_e( 'seg_1' ); ?></a>
+		<a class="seg__item" href="#unternehmen"><?php echo rs_e( 'seg_2' ); ?></a>
+		<a class="seg__item" href="#sport"><?php echo rs_e( 'seg_3' ); ?></a>
 	</nav>
 </section>
 

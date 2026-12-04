@@ -23,7 +23,7 @@ get_header();
 				<span class="eyebrow eyebrow--sm"><?php echo esc_html( rs_thema_feld( $t, 'label' ) ); ?></span>
 				<h3 class="tcard__title"><?php echo esc_html( rs_thema_feld( $t, 'titel' ) ); ?></h3>
 				<span class="tcard__kw"><?php echo esc_html( rs_thema_feld( $t, 'stichworte' ) ); ?></span>
-				<span class="tcard__link">Mehr erfahren →</span>
+				<span class="tcard__link"><?php echo rs_e( 'tcard_link', 'startseite' ); ?></span>
 			</a>
 		<?php endforeach; ?>
 	</div>
@@ -36,12 +36,12 @@ get_header();
 				<h2 class="h2 h2--sm"><?php echo rs_e( 'wissen_titel' ); ?></h2>
 				<p class="body"><?php echo rs_r( 'wissen_text' ); ?></p>
 			</div>
-			<?php rs_studien_zeilen( array_keys( rs_studien() ) ); ?>
+			<?php rs_studien_zeilen( rs_studien() ); ?>
 		</div>
 		<div class="quellen">
-			<span class="kicker">Quellen</span>
+			<span class="kicker"><?php echo rs_e( 'quellen_titel' ); ?></span>
 			<?php foreach ( rs_quellen() as $q ) : ?>
-				<p><?php echo wp_kses( $q, [ 'i' => [] ] ); ?></p>
+				<p><?php echo $q; // phpcs:ignore -- escaped in rs_quellen() ?></p>
 			<?php endforeach; ?>
 		</div>
 	</div>

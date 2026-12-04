@@ -10,10 +10,10 @@ get_header();
 		<h1 class="h1"><?php echo rs_e( 'hero_titel' ); ?></h1>
 		<p class="body body--18"><?php echo rs_r( 'hero_text' ); ?></p>
 		<dl class="kontaktliste">
-			<div><dt>Praxis</dt><dd><?php echo rs_e( 'praxisname' ); ?><br><?php echo esc_html( rs_kontakt( 'strasse' ) . ', ' . rs_kontakt( 'ort' ) ); ?></dd></div>
-			<div><dt>Telefon</dt><dd><a href="<?php echo esc_attr( rs_tel_href() ); ?>"><?php echo esc_html( rs_kontakt( 'telefon' ) ); ?></a></dd></div>
-			<div><dt>E-Mail</dt><dd><a href="mailto:<?php echo esc_attr( rs_kontakt( 'email' ) ); ?>"><?php echo esc_html( rs_kontakt( 'email' ) ); ?></a></dd></div>
-			<div class="kontaktliste__social"><dt>Social</dt><dd><?php rs_social_links( 'hell' ); ?></dd></div>
+			<div><dt><?php echo rs_e( 'l_praxis' ); ?></dt><dd><?php echo rs_e( 'praxisname' ); ?><br><?php echo esc_html( rs_kontakt( 'strasse' ) . ', ' . rs_kontakt( 'ort' ) ); ?></dd></div>
+			<div><dt><?php echo rs_e( 'l_tel' ); ?></dt><dd><a href="<?php echo esc_attr( rs_tel_href() ); ?>"><?php echo esc_html( rs_kontakt( 'telefon' ) ); ?></a></dd></div>
+			<div><dt><?php echo rs_e( 'l_mail' ); ?></dt><dd><a href="mailto:<?php echo esc_attr( rs_kontakt( 'email' ) ); ?>"><?php echo esc_html( rs_kontakt( 'email' ) ); ?></a></dd></div>
+			<div class="kontaktliste__social"><dt><?php echo rs_e( 'l_social' ); ?></dt><dd><?php rs_social_links( 'hell' ); ?></dd></div>
 		</dl>
 	</div>
 	<?php rs_kontakt_formular(); ?>

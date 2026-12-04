@@ -5,10 +5,10 @@
 get_header();
 $t       = rs_thema();
 $hinweis = trim( rs_t( 'hinweis' ) );
-$preis   = ( $t && 'kinder' === $t['id'] ? 'Kinder und Jugendliche (mit Eltern): ' : '' ) . 'CHF 150 / Std.<br>Lernende, Gymnasiast:innen und Studierende CHF 100';
+$studien = rs_zeilen( 'studien' );
 ?>
 <nav class="wrap crumbs" aria-label="Brotkrumen">
-	<a class="crumbs__back" href="<?php echo esc_url( rs_url( 'hypnosetherapie' ) ); ?>"><span class="crumbs__arrow" aria-hidden="true">←</span>Alle Themen</a>
+	<a class="crumbs__back" href="<?php echo esc_url( rs_url( 'hypnosetherapie' ) ); ?>"><span class="crumbs__arrow" aria-hidden="true">←</span><?php echo rs_e( 'thema_zurueck', 'startseite' ); ?></a>
 	<span class="crumbs__current" aria-current="page"><?php echo rs_e( 'label' ); ?></span>
 </nav>
 
@@ -27,27 +27,27 @@ $preis   = ( $t && 'kinder' === $t['id'] ? 'Kinder und Jugendliche (mit Eltern):
 	<aside class="thema__aside">
 		<div class="aside-box on-dark">
 			<div class="aside-box__person">
-				<img src="<?php echo esc_url( rs_asset( 'img/rahel-schmid-rund.webp' ) ); ?>" alt="Rahel Schmid" width="64" height="64" loading="lazy">
-				<span><strong>Rahel Schmid</strong><br>Hypnosetherapeutin VSH, NGH</span>
+				<img src="<?php echo esc_url( rs_portrait_url() ); ?>" alt="<?php echo esc_attr( rs_t( 'thema_name', 'startseite' ) ); ?>" width="64" height="64" loading="lazy">
+				<span><strong><?php echo rs_e( 'thema_name', 'startseite' ); ?></strong><br><?php echo rs_e( 'thema_rolle', 'startseite' ); ?></span>
 			</div>
-			<p><?php echo wp_kses( $preis, [ 'br' => [] ] ); ?></p>
-			<p class="white">Praxis an der <?php echo esc_html( rs_kontakt( 'strasse' ) . ', ' . rs_kontakt( 'ort' ) ); ?></p>
-			<a class="btn btn--white" href="<?php echo esc_url( rs_url( 'kontakt' ) ); ?>">Termin vereinbaren</a>
-			<a class="aside-box__tel" href="<?php echo esc_attr( rs_tel_href() ); ?>">oder anrufen: <?php echo esc_html( preg_replace( '/^\+41\s?/', '0', rs_kontakt( 'telefon' ) ) ); ?></a>
+			<p><?php echo '' !== trim( rs_t( 'preis' ) ) ? rs_r( 'preis' ) : rs_r( 'thema_preis', 'startseite' ); ?></p>
+			<p class="white"><?php echo rs_e( 'thema_praxis', 'startseite' ); ?></p>
+			<a class="btn btn--white" href="<?php echo esc_url( rs_url( 'kontakt' ) ); ?>"><?php echo rs_e( 'thema_btn', 'startseite' ); ?></a>
+			<a class="aside-box__tel" href="<?php echo esc_attr( rs_tel_href() ); ?>"><?php echo esc_html( rs_t( 'thema_tel', 'startseite' ) ); ?> <?php echo esc_html( preg_replace( '/^\+41\s?/', '0', rs_kontakt( 'telefon' ) ) ); ?></a>
 		</div>
-		<?php if ( $t && $t['studien'] ) : ?>
+		<?php if ( $studien ) : ?>
 			<div class="card card--pad28 stack-6">
-				<span class="eyebrow eyebrow--sm">Studienlage</span>
-				<?php rs_studien_zeilen( $t['studien'], false ); ?>
-				<a class="link-strong small mt-8" href="<?php echo esc_url( rs_url( 'hypnosetherapie' ) ); ?>#wissenschaft">Alle Quellen →</a>
+				<span class="eyebrow eyebrow--sm"><?php echo rs_e( 'thema_studien', 'startseite' ); ?></span>
+				<?php rs_studien_zeilen( $studien, false ); ?>
+				<a class="link-strong small mt-8" href="<?php echo esc_url( rs_url( 'hypnosetherapie' ) ); ?>#wissenschaft"><?php echo rs_e( 'thema_quellen', 'startseite' ); ?></a>
 			</div>
 		<?php endif; ?>
-		<p class="fine">Hypnosetherapie ist eine komplementäre Methode und ersetzt keine medizinische oder psychotherapeutische Behandlung.</p>
+		<p class="fine"><?php echo rs_r( 'thema_hinweis', 'startseite' ); ?></p>
 	</aside>
 </section>
 
 <section class="wrap section stack-20">
-	<h2 class="h3 h3--md">Weitere Themen</h2>
+	<h2 class="h3 h3--md"><?php echo rs_e( 'thema_weitere', 'startseite' ); ?></h2>
 	<div class="chips">
 		<?php foreach ( rs_themen() as $o ) :
 			if ( $t && $o['slug'] === $t['slug'] ) {

@@ -5,11 +5,17 @@
 get_header();
 $bild_id  = absint( rs_t( 'praxis_bild' ) );
 $bild_url = $bild_id ? wp_get_attachment_image_url( $bild_id, 'large' ) : '';
-$diplome  = [
-	[ 'vsh-mitgliedschaft.webp', 'Verbandsmitgliedschaft VSH', 426, 600 ],
-	[ 'vsh-diplom.webp', 'Diplom VSH', 800, 553 ],
-	[ 'ngh-diplom.webp', 'Diplom NGH', 800, 600 ],
-];
+$diplome  = [];
+foreach ( [ 1 => [ 'vsh-mitgliedschaft.webp', 426, 600 ], 2 => [ 'vsh-diplom.webp', 800, 553 ], 3 => [ 'ngh-diplom.webp', 800, 600 ] ] as $n => [ $file, $w, $hh ] ) {
+	$aid  = absint( rs_t( "diplom_{$n}_bild" ) );
+	$name = trim( rs_t( "diplom_{$n}_name" ) );
+	if ( '' === $name && ! $aid ) {
+		continue;
+	}
+	$diplome[] = $aid
+		? [ (string) wp_get_attachment_image_url( $aid, 'medium_large' ), (string) wp_get_attachment_image_url( $aid, 'full' ), $name, $w, $hh ]
+		: [ rs_asset( 'img/' . $file ), rs_asset( 'img/' . $file ), $name, $w, $hh ];
+}
 ?>
 <section class="wrap hero hero--ueber">
 	<div class="hero__text stack-24">
@@ -41,9 +47,9 @@ $diplome  = [
 <section class="wrap section stack-28">
 	<div class="stack-10"><?php rs_eyebrow( rs_e( 'diplome_eyebrow' ) ); ?><h2 class="h2"><?php echo rs_e( 'diplome_titel' ); ?></h2></div>
 	<div class="grid grid--diplome">
-		<?php foreach ( $diplome as [ $file, $name, $w, $h ] ) : ?>
+		<?php foreach ( $diplome as [ $src, $full, $name, $w, $h ] ) : ?>
 			<figure class="diplom">
-				<a href="<?php echo esc_url( rs_asset( 'img/' . $file ) ); ?>" target="_blank" rel="noopener"><?php echo rs_img( $file, $name . ' – Rahel Schmid', $w, $h ); // phpcs:ignore ?></a>
+				<a href="<?php echo esc_url( $full ); ?>" target="_blank" rel="noopener"><img src="<?php echo esc_url( $src ); ?>" alt="<?php echo esc_attr( $name . ' – Rahel Schmid' ); ?>" width="<?php echo (int) $w; ?>" height="<?php echo (int) $h; ?>" loading="lazy" decoding="async"></a>
 				<figcaption><?php echo esc_html( $name ); ?></figcaption>
 			</figure>
 		<?php endforeach; ?>

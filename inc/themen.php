@@ -65,6 +65,7 @@ Hypnose kann dabei unterstützen, Ängste zu lösen und neue Erfahrungen zu vera
 Hypnose kann dabei unterstützen, Ängste zu lösen und neue Erfahrungen zu verankern. Alles mit Hilfe deiner eigenen Ressourcen. Entdecke, was in dir steckt.',
 			'hinweis'      => '',
 			'studien'      => [1],
+			'kurztext'     => 'Du leidest unter einer sehr starken und anhaltenden Angst, etwa vor Spinnen, engen Räumen, Höhen, Spritzen oder Hunden? Hypnose kann dabei unterstützen, Ängste zu lösen und neue Erfahrungen zu verankern.',
 			'beschreibung' => 'Hypnose bei Phobien in St. Gallen: Angst vor Spinnen, engen Räumen, Spritzen, Hunden oder Höhen lösen. Praxis Rahel Schmid, Linsebühlstrasse 48.',
 		],
 		'rauchstopp' => [
@@ -99,6 +100,7 @@ Hypnose kann dabei unterstützen, belastende Gedanken- und Verhaltensmuster zu r
 			'text'         => 'Möchtest du dich in deinem Körper wieder wohler fühlen oder dein Gewicht reduzieren? Mit Hypnose können unbewusste Glaubenssätze und Verhaltensmuster verändert werden. So kann Hypnose einerseits dabei unterstützen, ein positiveres Körpergefühl zu erlangen. Andererseits kann Hypnose zum Abnehmen dich auf deinem persönlichen Weg zu deinem Wohlfühlgewicht begleiten. Bei der Gewichtsreduktion können u.a. emotionales Essen beispielsweise aus Stress oder Langeweile thematisiert werden. Alles mit Hilfe deiner eigenen Ressourcen. Entdecke, was in dir steckt.',
 			'hinweis'      => '',
 			'studien'      => [5],
+			'kurztext'     => 'Möchtest du dich in deinem Körper wieder wohler fühlen oder dein Gewicht reduzieren? Mit Hypnose können unbewusste Glaubenssätze und Verhaltensmuster verändert werden – zum Beispiel emotionales Essen aus Stress oder Langeweile.',
 			'beschreibung' => 'Hypnose zum Abnehmen in St. Gallen: emotionales Essen verändern und dein Wohlfühlgewicht erreichen. Dr. Rahel Schmid, Linsebühlstrasse 48.',
 		],
 		'schmerzen' => [
@@ -164,8 +166,8 @@ function rs_thema_feld( array $t, string $key ): string {
 	return rs_t( $key, 'hypnosetherapie/' . $t['slug'] );
 }
 
-/** Studien (Wirkung und Wissenschaft). */
-function rs_studien(): array {
+/** Studien (Wirkung und Wissenschaft) – Standard für das Feld auf der Seite «Hypnosetherapie». */
+function rs_studien_standard(): array {
 	return [
 		[ 'Stärkung des Selbstwertgefühls', 'Hazard et al., 2024' ],
 		[ 'Behandlung von Angstzuständen', 'Valentine et al., 2019' ],
@@ -177,28 +179,49 @@ function rs_studien(): array {
 	];
 }
 
-/** Quellenliste (HTML mit Kursivsetzung). */
-function rs_quellen(): array {
-	return [
-
-		'Ekanayake, V., &amp; Elkins, G. R. (2025). Systematic Review on Hypnotherapy and Smoking Cessation. <i>International Journal of Clinical and Experimental Hypnosis, 73</i>(1), 4–78.',
-		'Hazard, M., Perivier, M., Gaisne, C., Hicham, R. &amp; Castelnau, P. (2024). Hypnosis therapy for self-esteem in pediatric neurology practice: A pilot exploratory study. <i>Archives de Pédiatrie, 31</i>(1), 2–76.',
-		'Milling, L. S., Gover, M. C. &amp; Moriarty, C. L. (2018). The Effectiveness of Hypnosis as an Intervention for Obesity: A Meta-Analytic Review. <i>Psychology of Consciousness: Theory, Research, and Practice, 5</i>(1), 29–45.',
-		'Milling, L. S., Valentine, K. E., LoStimolo, L. M., Nett, A. M., &amp; McCarley, H. S. (2021). Hypnosis and the Alleviation of Clinical Pain: A Comprehensive Meta-Analysis. <i>International Journal of Clinical and Experimental Hypnosis, 69</i>(3), 297–322.',
-		'Pachaiappan, S., Tee, M. Y., &amp; Low, W. Y. (2023a). Effect of Self-Hypnosis on Test Anxiety among Secondary School Students in Malaysia. <i>International Journal of Clinical and Experimental Hypnosis, 71</i>(4), 338–349.',
-		'Pachaiappan, S., Tee, M. Y., &amp; Low, W. Y. (2023b). Hypnosis interventions for reducing test anxiety among students: A systematic review. <i>Cogent Psychology, 10</i>(1).',
-		'Valentine, K. E., Milling, L. S., Clark, L. J., &amp; Moriarty, C. L. (2019). The Efficacy of Hypnosis as a Treatment for Anxiety: A Meta-Analysis. <i>International Journal of Clinical and Experimental Hypnosis, 67</i>(3), 336–363.',
-	];
+/** Studien als Feldtext «Thema | Quelle» (Zeile pro Studie). */
+function rs_studien_text( array $indizes = [] ): string {
+	$all  = rs_studien_standard();
+	$rows = $indizes ? array_intersect_key( $all, array_flip( $indizes ) ) : $all;
+	return implode( "\n", array_map( fn( $r ) => $r[0] . ' | ' . $r[1], $rows ) );
 }
 
-/** Studienzeilen ausgeben. */
-function rs_studien_zeilen( array $indizes, bool $dunkel = true ): void {
-	$all = rs_studien();
-	echo '<div class="studien' . ( $dunkel ? ' studien--dunkel' : '' ) . '">';
-	foreach ( $indizes as $i ) {
-		if ( isset( $all[ $i ] ) ) {
-			printf( '<div class="studien__row"><span>%s</span><span class="studien__q">z.B. %s</span></div>', esc_html( $all[ $i ][0] ), esc_html( $all[ $i ][1] ) );
+/** Quellen – Standard für das Feld (eine Quelle pro Zeile, _kursiv_). */
+function rs_quellen_standard(): string {
+	return implode( "\n", [
+		'Ekanayake, V., & Elkins, G. R. (2025). Systematic Review on Hypnotherapy and Smoking Cessation. _International Journal of Clinical and Experimental Hypnosis, 73_(1), 4–78.',
+		'Hazard, M., Perivier, M., Gaisne, C., Hicham, R. & Castelnau, P. (2024). Hypnosis therapy for self-esteem in pediatric neurology practice: A pilot exploratory study. _Archives de Pédiatrie, 31_(1), 2–76.',
+		'Milling, L. S., Gover, M. C. & Moriarty, C. L. (2018). The Effectiveness of Hypnosis as an Intervention for Obesity: A Meta-Analytic Review. _Psychology of Consciousness: Theory, Research, and Practice, 5_(1), 29–45.',
+		'Milling, L. S., Valentine, K. E., LoStimolo, L. M., Nett, A. M., & McCarley, H. S. (2021). Hypnosis and the Alleviation of Clinical Pain: A Comprehensive Meta-Analysis. _International Journal of Clinical and Experimental Hypnosis, 69_(3), 297–322.',
+		'Pachaiappan, S., Tee, M. Y., & Low, W. Y. (2023a). Effect of Self-Hypnosis on Test Anxiety among Secondary School Students in Malaysia. _International Journal of Clinical and Experimental Hypnosis, 71_(4), 338–349.',
+		'Pachaiappan, S., Tee, M. Y., & Low, W. Y. (2023b). Hypnosis interventions for reducing test anxiety among students: A systematic review. _Cogent Psychology, 10_(1).',
+		'Valentine, K. E., Milling, L. S., Clark, L. J., & Moriarty, C. L. (2019). The Efficacy of Hypnosis as a Treatment for Anxiety: A Meta-Analysis. _International Journal of Clinical and Experimental Hypnosis, 67_(3), 336–363.',
+	] );
+}
+
+/** Studien aus dem Feld der Seite «Hypnosetherapie». */
+function rs_studien(): array {
+	return rs_zeilen( 'studien', 'hypnosetherapie' );
+}
+
+/** Quellen aus dem Feld (HTML, _kursiv_ → <i>). */
+function rs_quellen(): array {
+	$out = [];
+	foreach ( explode( "\n", rs_t( 'quellen', 'hypnosetherapie' ) ) as $q ) {
+		$q = trim( $q );
+		if ( '' !== $q ) {
+			$out[] = preg_replace( '/_(.+?)_/', '<i>$1</i>', esc_html( $q ) );
 		}
+	}
+	return $out;
+}
+
+/** Studienzeilen ausgeben. $rows: [ [Thema, Quelle], … ] (bereits escaped). */
+function rs_studien_zeilen( array $rows, bool $dunkel = true ): void {
+	echo '<div class="studien' . ( $dunkel ? ' studien--dunkel' : '' ) . '">';
+	foreach ( $rows as [ $a, $b ] ) {
+		$b = '' !== $b && ! preg_match( '/^z\.\s?B\./', html_entity_decode( $b ) ) ? 'z.B. ' . $b : $b;
+		printf( '<div class="studien__row"><span>%s</span><span class="studien__q">%s</span></div>', $a, $b ); // phpcs:ignore -- escaped
 	}
 	echo '</div>';
 }

@@ -131,15 +131,16 @@ add_action( 'init', function () {
 		if ( $h ) {
 			$l[] = $p( $h );
 		}
-		if ( $t['studien'] ) {
-			$l[] = 'Studienlage: ' . implode( '; ', array_map( fn( $i ) => rs_studien()[ $i ][0] . ' (' . rs_studien()[ $i ][1] . ')', $t['studien'] ) );
+		$st = rs_zeilen( 'studien', 'hypnosetherapie/' . $t['slug'] );
+		if ( $st ) {
+			$l[] = 'Studienlage: ' . implode( '; ', array_map( fn( $r ) => html_entity_decode( $r[0] . ' (' . $r[1] . ')' ), $st ) );
 		}
 		$l[] = '';
 	}
 	$l[] = '## Wirkung und Wissenschaft';
 	$l[] = $p( rs_t( 'wissen_text', 'hypnosetherapie' ) );
 	foreach ( rs_studien() as [ $a, $b ] ) {
-		$l[] = "- $a ($b)";
+		$l[] = '- ' . html_entity_decode( "$a ($b)" );
 	}
 	$l[] = 'Quellen:';
 	foreach ( rs_quellen() as $q ) {

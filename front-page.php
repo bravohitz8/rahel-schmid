@@ -38,24 +38,23 @@ $angebot = rs_url( 'angebot' );
 			<button class="tile" type="button" role="tab" id="tab-<?php echo esc_attr( $id ); ?>" aria-controls="panel-<?php echo esc_attr( $id ); ?>" aria-selected="<?php echo 0 === $n ? 'true' : 'false'; ?>">
 				<span class="tile__label"><?php echo esc_html( rs_thema_feld( $t, 'label' ) ); ?></span>
 				<span class="tile__kw"><?php echo esc_html( rs_thema_feld( $t, 'stichworte' ) ); ?></span>
-				<span class="tile__cta tile__cta--off">Mehr erfahren +</span>
-				<span class="tile__cta tile__cta--on">Wird angezeigt ↓</span>
+				<span class="tile__cta tile__cta--off"><?php echo rs_e( 'kachel_mehr' ); ?></span>
+				<span class="tile__cta tile__cta--on"><?php echo rs_e( 'kachel_aktiv' ); ?></span>
 			</button>
 		<?php $n++; endforeach; ?>
 	</div>
 	<?php $n = 0; foreach ( rs_themen() as $id => $t ) :
-		$absaetze = preg_split( "/\n\s*\n/", trim( rs_thema_feld( $t, 'text' ) ) );
 		?>
 		<div class="panel card card--lg" role="tabpanel" id="panel-<?php echo esc_attr( $id ); ?>" aria-labelledby="tab-<?php echo esc_attr( $id ); ?>"<?php echo 0 === $n ? '' : ' hidden'; ?>>
 			<div class="panel__head">
 				<span class="eyebrow"><?php echo esc_html( rs_thema_feld( $t, 'label' ) ); ?></span>
 				<h3 class="h3 h3--lg"><?php echo esc_html( rs_thema_feld( $t, 'titel' ) ); ?></h3>
 				<div class="btn-row mt-12">
-					<a class="btn" href="<?php echo esc_url( $kontakt ); ?>">Termin vereinbaren</a>
-					<a class="btn btn--outline" href="<?php echo esc_url( rs_thema_url( $t ) ); ?>">Weiterlesen <span class="screen-reader-text">zu <?php echo esc_html( rs_thema_feld( $t, 'titel' ) ); ?></span>→</a>
+					<a class="btn" href="<?php echo esc_url( $kontakt ); ?>"><?php echo rs_e( 'panel_btn1' ); ?></a>
+					<a class="btn btn--outline" href="<?php echo esc_url( rs_thema_url( $t ) ); ?>" aria-label="<?php echo esc_attr( rs_thema_feld( $t, 'titel' ) . ' – ' . rs_t( 'panel_btn2' ) ); ?>"><?php echo rs_e( 'panel_btn2' ); ?></a>
 				</div>
 			</div>
-			<div class="panel__body"><?php echo rs_absaetze( $absaetze[0] ?? '' ); // phpcs:ignore ?></div>
+			<div class="panel__body"><?php echo rs_absaetze( rs_thema_feld( $t, 'kurztext' ) ); // phpcs:ignore ?></div>
 		</div>
 	<?php $n++; endforeach; ?>
 </section>
@@ -91,7 +90,7 @@ $angebot = rs_url( 'angebot' );
 			<a class="link-strong" href="<?php echo esc_url( rs_url( 'hypnosetherapie' ) ); ?>"><?php echo rs_e( 'wissen_link' ); ?></a>
 		</div>
 		<div class="stack-14">
-			<span class="kicker">Studienlage</span>
+			<span class="kicker"><?php echo rs_e( 'studien_titel' ); ?></span>
 			<div class="studien studien--dunkel">
 				<?php foreach ( rs_zeilen( 'studienlage' ) as [ $a, $b ] ) : ?>
 					<div class="studien__row"><span><?php echo $a; // phpcs:ignore ?></span><span class="studien__q"><?php echo $b; // phpcs:ignore ?></span></div>
