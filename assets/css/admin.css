@@ -1,0 +1,10 @@
+.rs-fields { display: grid; gap: 14px; max-width: 900px; }
+.rs-intro { color: #50575e; }
+.rs-heading { margin: 22px 0 0; padding-top: 14px; border-top: 1px solid #dcdcde; font-size: 15px; }
+.rs-heading:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+.rs-field label { display: block; font-weight: 600; margin-bottom: 4px; }
+.rs-field--checkbox label { font-weight: 400; }
+.rs-field input[type=text], .rs-field input[type=url], .rs-field input[type=number], .rs-field textarea, .rs-field select { width: 100%; }
+.rs-field .description { margin: 4px 0 0; }
+.rs-media__preview { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.rs-media__preview img { width: 128px; height: 80px; object-fit: contain; padding: 6px; border-radius: 6px; background: #1a3a6c; }

@@ -1,0 +1,18 @@
+/* Live-Bearbeitung (nur für eingeloggte Redakteure sichtbar) */
+.rs-livebar { position: fixed; right: 20px; bottom: 20px; z-index: 99999; display: flex; align-items: center; gap: 10px; padding: 8px 8px 8px 18px; border-radius: 999px; background: rgba(38, 41, 42, .95); border: 1px solid rgba(255, 255, 255, .2); box-shadow: 0 16px 40px rgba(0, 0, 0, .3); font-family: Inter, system-ui, sans-serif; color: #fff; }
+.rs-livebar__info { font-size: 14px; color: #DDE3D6; }
+.rs-livebar__info:empty { display: none; }
+.rs-livebar__btn { min-height: 42px; padding: 10px 20px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .4); background: transparent; color: #fff; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
+.rs-livebar__btn:hover { background: rgba(255, 255, 255, .12); }
+.rs-livebar__edit, .rs-livebar__save { background: #DDE3D6; color: #26292A; border-color: #DDE3D6; }
+.rs-livebar__edit:hover, .rs-livebar__save:hover { background: #fff; }
+.rs-livebar__save:disabled { opacity: .5; cursor: default; }
+.rs-livebar [hidden] { display: none; }
+
+.rs-editing .rs-live { outline: 1px dashed rgba(78, 93, 79, .6); outline-offset: 4px; border-radius: 2px; cursor: text; }
+.rs-editing .rs-live:hover { outline-color: #4E5D4F; background: rgba(78, 93, 79, .06); }
+.rs-editing .rs-live:focus { outline: 2px solid #4E5D4F; background: rgba(78, 93, 79, .08); }
+.rs-editing .on-dark .rs-live { outline-color: rgba(255, 255, 255, .6); }
+.rs-editing [data-rs-img] { outline: 2px dashed rgba(78, 93, 79, .8); outline-offset: 6px; cursor: pointer; }
+.rs-editing a, .rs-editing button:not(.rs-livebar__btn) { cursor: text; }
+@media (max-width: 600px) { .rs-livebar { left: 12px; right: 12px; bottom: 12px; justify-content: flex-end; } .rs-livebar__info { display: none; } }

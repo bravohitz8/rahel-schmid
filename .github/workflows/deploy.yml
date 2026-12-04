@@ -1,0 +1,25 @@
+# Deployment zum Hosting – aktiv, sobald Hosting und Secrets eingerichtet sind.
+# Benötigte Secrets: HOSTPOINT_SSH_KEY, HOSTPOINT_USER, HOSTPOINT_HOST, HOSTPOINT_PATH
+name: Deploy
+
+on:
+  workflow_dispatch:
+  # push:
+  #   branches: [main]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: SSH-Schlüssel einrichten
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.HOSTPOINT_SSH_KEY }}" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          echo "@cert-authority *.hostpoint.ch ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFWLS/vgrNVYR+Yx6UnJD19yMzFGpxrOwScWFIEEJChR Hostpoint Host CA 1" >> ~/.ssh/known_hosts
+      - name: Theme übertragen
+        run: |
+          rsync -az --delete \
+            --exclude '.git*' --exclude '.github' --exclude 'README.md' --exclude 'node_modules' \
+            ./ "${{ secrets.HOSTPOINT_USER }}@${{ secrets.HOSTPOINT_HOST }}:${{ secrets.HOSTPOINT_PATH }}/wp-content/themes/rahel-schmid/"
