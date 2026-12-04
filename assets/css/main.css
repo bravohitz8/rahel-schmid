@@ -297,6 +297,16 @@ button { font: inherit; }
 .diplom img { width: 100%; aspect-ratio: 4 / 3; object-fit: contain; background: #F4F0E9; border-radius: 10px; }
 .diplom figcaption { font-size: 14px; font-weight: 600; }
 
+.diplom a { cursor: zoom-in; display: block; border-radius: 10px; }
+.lightbox { border: 0; padding: 0; background: transparent; max-width: min(92vw, 1100px); max-height: 92vh; overflow: visible; }
+.lightbox::backdrop { background: rgba(38, 41, 42, .82); }
+.lightbox__fig { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.lightbox__fig img { max-width: min(92vw, 1100px); max-height: calc(92vh - 50px); width: auto; height: auto; border-radius: 12px; background: #fff; box-shadow: 0 20px 60px rgba(0, 0, 0, .35); }
+.lightbox__fig figcaption { color: #fff; font-size: 15px; font-weight: 600; }
+.lightbox__close { position: absolute; top: -18px; right: -18px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: #fff; color: var(--ink); font-size: 26px; line-height: 1; cursor: pointer; box-shadow: 0 4px 14px rgba(0, 0, 0, .25); }
+.lightbox__close:hover { background: var(--tint); }
+@media (max-width: 600px) { .lightbox__close { top: -54px; right: 0; } }
+
 /* ---------- FAQ ---------- */
 .faq { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
 .faq__item { border-bottom: 1px solid var(--line); }

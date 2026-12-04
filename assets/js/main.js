@@ -66,4 +66,28 @@
 		});
 	}
 
+
+	/* Diplome: Klick öffnet das Bild gross in einem Fenster (Modal) statt auf einer neuen Seite */
+	var links = Array.prototype.slice.call(document.querySelectorAll('.diplom a'));
+	if (links.length && typeof HTMLDialogElement === 'function') {
+		var dlg = document.createElement('dialog');
+		dlg.className = 'lightbox';
+		dlg.setAttribute('aria-label', 'Diplom vergrössert');
+		dlg.innerHTML = '<button type="button" class="lightbox__close" aria-label="Schliessen">×</button><figure class="lightbox__fig"><img alt=""><figcaption></figcaption></figure>';
+		document.body.appendChild(dlg);
+		var img = dlg.querySelector('img'), cap = dlg.querySelector('figcaption');
+		dlg.querySelector('.lightbox__close').addEventListener('click', function () { dlg.close(); });
+		dlg.addEventListener('click', function (e) { if (e.target === dlg) { dlg.close(); } });
+		links.forEach(function (a) {
+			a.removeAttribute('target');
+			a.addEventListener('click', function (e) {
+				e.preventDefault();
+				var th = a.querySelector('img'), fc = a.closest('figure').querySelector('figcaption');
+				img.src = a.getAttribute('href');
+				img.alt = th ? th.alt : '';
+				cap.textContent = fc ? fc.textContent : '';
+				dlg.showModal();
+			});
+		});
+	}
 })();
