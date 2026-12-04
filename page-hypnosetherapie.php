@@ -14,7 +14,7 @@ get_header();
 
 <section class="wrap section">
 	<div class="section-head">
-		<h2 class="h2 maxw-640"><?php echo rs_e( 'themen_titel' ); ?></h2>
+		<h2 class="h2"><?php echo rs_e( 'themen_titel' ); ?></h2>
 		<p class="section-head__note"><?php echo rs_e( 'themen_text' ); ?></p>
 	</div>
 	<div class="grid grid--themen">

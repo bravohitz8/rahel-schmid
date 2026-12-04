@@ -152,7 +152,7 @@ function rs_jsonld( array $d, string $title ): array {
 		'publisher'  => [ '@id' => $home . '#praxis' ],
 	];
 	if ( ! $d['url'] ) {
-		return $graph;
+		return apply_filters( 'rs_jsonld_graph', $graph );
 	}
 	$type = 'WebPage';
 	if ( is_page( 'kontakt' ) ) {
@@ -210,7 +210,7 @@ function rs_jsonld( array $d, string $title ): array {
 			'offers'      => [ '@type' => 'Offer', 'price' => '150', 'priceCurrency' => 'CHF', 'unitText' => 'pro Stunde' ],
 		];
 	}
-	return $graph;
+	return apply_filters( 'rs_jsonld_graph', $graph );
 }
 
 // Indexierung nur auf der Live-Seite. Lokal und auf Staging (WP_ENVIRONMENT_TYPE) automatisch «noindex».

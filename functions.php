@@ -14,6 +14,7 @@ require_once __DIR__ . '/inc/inhalte.php';
 require_once __DIR__ . '/inc/setup-pages.php';
 require_once __DIR__ . '/inc/kontaktformular.php';
 require_once __DIR__ . '/inc/seo.php';
+require_once __DIR__ . '/inc/seo-technik.php';
 require_once __DIR__ . '/inc/aufraeumen.php';
 require_once __DIR__ . '/inc/admin.php';
 

@@ -172,7 +172,9 @@ button { font: inherit; }
 
 /* ---------- Abschnittskopf ---------- */
 .section-head { display: flex; flex-wrap: wrap; gap: 16px 48px; justify-content: space-between; align-items: end; margin-bottom: 32px; }
-.section-head__note { font-size: 16px; color: var(--mut); max-width: 440px; line-height: 1.6; }
+.section-head .h2 { flex: 0 1 auto; }
+@media (min-width: 1081px) { .section-head .h2 { white-space: nowrap; } }
+.section-head__note { flex: 0 1 340px; font-size: 16px; color: var(--mut); max-width: 440px; line-height: 1.6; }
 
 /* ---------- Themen-Kacheln (Startseite) ---------- */
 .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 14px; margin-bottom: 32px; }

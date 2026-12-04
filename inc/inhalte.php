@@ -215,6 +215,10 @@ function rs_seiten_felder(): array {
 	foreach ( rs_themen() as $th ) {
 		$seo[ $th['slug'] ] = [ $th['titel'] . ' – St. Gallen | Rahel Schmid', $th['beschreibung'] ];
 	}
+	$f['startseite']['felder'] += [
+		'_technik'            => $h( 'Google Search Console' ),
+		'google_verification' => $t( 'Bestätigungscode', '', 'Nur den Code aus dem Meta-Tag (content="…") einfügen.' ),
+	];
 	foreach ( $seo as $slug => [ $titel, $desc ] ) {
 		if ( isset( $f[ $slug ] ) ) {
 			$f[ $slug ]['felder'] += [
