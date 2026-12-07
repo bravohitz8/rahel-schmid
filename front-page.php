@@ -91,11 +91,7 @@ $angebot = rs_url( 'angebot' );
 		</div>
 		<div class="stack-14">
 			<span class="kicker"><?php echo rs_e( 'studien_titel' ); ?></span>
-			<div class="studien studien--dunkel">
-				<?php foreach ( rs_zeilen( 'studienlage' ) as [ $a, $b ] ) : ?>
-					<div class="studien__row"><span><?php echo $a; // phpcs:ignore ?></span><span class="studien__q"><?php echo $b; // phpcs:ignore ?></span></div>
-				<?php endforeach; ?>
-			</div>
+			<?php rs_studien_zeilen( rs_zeilen( 'studienlage' ) ); ?>
 		</div>
 	</div>
 </section>

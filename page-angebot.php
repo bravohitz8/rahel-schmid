@@ -44,7 +44,6 @@ $kontakt = rs_url( 'kontakt' );
 		<div class="stack-10"><span class="kicker kicker--num">02</span><h2 class="h2"><?php echo rs_e( 'unt_titel' ); ?></h2></div>
 		<div class="grid grid--2">
 			<div class="card card--40 card--light">
-				<span class="badge badge--sage"><?php echo rs_e( 'vw_badge' ); ?></span>
 				<h3 class="h3 h3--30"><?php echo rs_e( 'vw_titel' ); ?></h3>
 				<?php echo rs_text( 'vw_text', '', 'body body--16' ); // phpcs:ignore ?>
 				<?php rs_preise( rs_zeilen( 'vw_preise' ) ); ?>
